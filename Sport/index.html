@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Learning Hub - Master Your Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    .sport-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .sport-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+    .hero-gradient { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-gradient::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    .soccer-gradient {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    .tennis-gradient {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .volleyball-gradient {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    .pattern-bg {
+      background-color: #f8f9fa;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(245, 87, 108, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(56, 239, 125, 0.05) 0%, transparent 50%);
+    }
+    .video-glow {
+      box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+      transition: box-shadow 0.3s ease;
+    }
+    .video-glow:hover {
+      box-shadow: 0 12px 48px rgba(102, 126, 234, 0.4);
+    }
+    .number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+    /* Added navigation menu styles */
+    .nav-menu {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .nav-link {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .nav-link:hover {
+      transform: translateY(-2px);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 80%;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+  </style>
+</head>
+
+<body class="pattern-bg">
+  <!-- Header -->
+  <header class="hero-gradient text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">🏆 Sports Learning Hub</h1>
+      <p class="text-xl md:text-2xl text-purple-100 max-w-3xl mx-auto drop-shadow-md">Master the fundamentals of your favorite sports with expert video tutorials</p>
+    </div>
+  </header>
+
+  <!-- Added navigation menu -->
+  <nav class="nav-menu">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-4 py-4">
+        <a href="#soccer" class="nav-link text-green-600 font-semibold px-4 py-2 rounded-lg hover:bg-green-50">⚽ Soccer</a>
+        <a href="#tennis" class="nav-link text-pink-600 font-semibold px-4 py-2 rounded-lg hover:bg-pink-50">🎾 Tennis</a>
+        <a href="#volleyball" class="nav-link text-cyan-600 font-semibold px-4 py-2 rounded-lg hover:bg-cyan-50">🏐 Volleyball</a>
+        <a href="#basketball" class="nav-link text-orange-600 font-semibold px-4 py-2 rounded-lg hover:bg-orange-50">🏀 Basketball</a>
+        <a href="#baseball" class="nav-link text-red-600 font-semibold px-4 py-2 rounded-lg hover:bg-red-50">⚾ Baseball</a>
+        <a href="#swimming" class="nav-link text-blue-600 font-semibold px-4 py-2 rounded-lg hover:bg-blue-50">🏊 Swimming</a>
+        <a href="#athletics" class="nav-link text-yellow-600 font-semibold px-4 py-2 rounded-lg hover:bg-yellow-50">🏃 Athletics</a>
+        <a href="#gymnastics" class="nav-link text-purple-600 font-semibold px-4 py-2 rounded-lg hover:bg-purple-50">🤸 Gymnastics</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    
+    <!-- Soccer Section -->
+    <section id="soccer" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-green-400 transition-all">
+        <!-- Updated soccer header with vibrant gradient -->
+        <div class="soccer-gradient text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">⚽ Soccer (Football)</h2>
+          <p class="text-green-100 mt-2 drop-shadow">Learn the beautiful game from the ground up</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+          
+          <div>
+            <!-- Added colorful number badge -->
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-green-400 to-emerald-600 text-white">1</span>
+              Basic Skills for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/cpIwMZ3cUEc" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-green-500 to-teal-600 text-white">2</span>
+              Training Drills for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/6m3cQucR2i4" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-teal-500 to-cyan-600 text-white">3</span>
+              Soccer Drills Part 2
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/pvFy2YJsrZ0" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-emerald-500 to-green-700 text-white">4</span>
+              Essential Skills for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/RIUVkK8VNPA" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-green-600 to-emerald-800 text-white">5</span>
+              Soccer Guide for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/RLQFBz2UoUA" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Tennis Section -->
+    <section id="tennis" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-pink-400 transition-all">
+        <!-- Updated tennis header with vibrant gradient -->
+        <div class="tennis-gradient text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">🎾 Tennis</h2>
+          <p class="text-pink-100 mt-2 drop-shadow">Perfect your serve and dominate the court</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <!-- Added colorful number badge -->
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-pink-400 to-rose-600 text-white">1</span>
+              Beginner Forehand, Backhand & Serve
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/YqgcykDGB2A" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-rose-400 to-pink-600 text-white">2</span>
+              Correct Grips for Tennis
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/Owb4yBBagPM" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-fuchsia-400 to-pink-600 text-white">3</span>
+              Learn Tennis in 10 Minutes
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/WgmzdLQ4hdQ" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-pink-500 to-rose-700 text-white">4</span>
+              5 Golden Rules for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/jE70VFvIC8Y" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-rose-500 to-pink-700 text-white">5</span>
+              Essential Tennis Skills
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/ZBi-L7Kk--E" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Volleyball Section -->
+    <section id="volleyball" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-cyan-400 transition-all">
+        <!-- Updated volleyball header with vibrant gradient -->
+        <div class="volleyball-gradient text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">🏐 Volleyball</h2>
+          <p class="text-cyan-100 mt-2 drop-shadow">Spike, set, and serve your way to victory</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <!-- Added colorful number badge -->
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-cyan-400 to-blue-600 text-white">1</span>
+              How to Play Volleyball
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/o7nZ8TIhHQM" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-blue-400 to-cyan-600 text-white">2</span>
+              Basics for Youth & Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/pMp3sV24mrU" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-sky-400 to-blue-600 text-white">3</span>
+              How to Pass a Volleyball
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/dormU35WHLc" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-cyan-500 to-blue-700 text-white">4</span>
+              How to Serve (Overhand Float)
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/eg0Yx8VI-ek" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-blue-500 to-cyan-700 text-white">5</span>
+              Spiking Arm Swing Technique
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/u-WhjYYocBs" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Basketball Section -->
+    <section id="basketball" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-orange-400 transition-all">
+        <div class="bg-gradient-to-r from-orange-500 to-red-500 text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">🏀 Basketball</h2>
+          <p class="text-orange-100 mt-2 drop-shadow">Dribble, shoot, and score like a pro</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-orange-400 to-red-600 text-white">1</span>
+              Basketball Basics for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/UZnu1L-4Hrk" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-red-400 to-orange-600 text-white">2</span>
+              How to Dribble While Running
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/2FdfRrXsQ2g" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-orange-500 to-red-700 text-white">3</span>
+              How to Dribble a Basketball
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/0_56e5GKKwA" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-red-500 to-orange-700 text-white">4</span>
+              Ultimate Guide to Shooting Form
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/UcnB9e5O5NY" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-orange-600 to-red-800 text-white">5</span>
+              Basketball Passing Drills
+            </h3>
+            <!-- Replaced basketball video 5 with passing drills tutorial -->
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/dmXPryj71Eg" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Baseball Section -->
+    <section id="baseball" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-red-400 transition-all">
+        <div class="bg-gradient-to-r from-red-600 to-rose-500 text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">⚾ Baseball</h2>
+          <p class="text-red-100 mt-2 drop-shadow">Hit, pitch, and catch your way to the big leagues</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-red-400 to-rose-600 text-white">1</span>
+              Baseball Basics for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/skOsApsF0jQ" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-rose-400 to-red-600 text-white">2</span>
+              How to Hit a Baseball
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/yQV0t5rMGqE" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-red-500 to-rose-700 text-white">3</span>
+              Pitching Fundamentals
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/CRoIlstuE2g" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-rose-500 to-red-700 text-white">4</span>
+              How to Play Catch (The Right Way)
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/iUmyEG75Dgw" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-red-600 to-rose-800 text-white">5</span>
+              Base Running Techniques
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/skOsApsF0jQ" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Swimming Section -->
+    <section id="swimming" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-blue-400 transition-all">
+        <div class="bg-gradient-to-r from-blue-500 to-teal-400 text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">🏊 Swimming</h2>
+          <p class="text-blue-100 mt-2 drop-shadow">Dive in and master the water with confidence</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-blue-400 to-teal-600 text-white">1</span>
+              Swimming for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/5HLW2AI1Ink" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-teal-400 to-blue-600 text-white">2</span>
+              Freestyle Swimming Technique
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/rJpFVvho0o4" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-blue-500 to-teal-700 text-white">3</span>
+              Breaststroke for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/2YoeK9iIw4E" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-teal-500 to-blue-700 text-white">4</span>
+              Backstroke Swimming Tutorial
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/_KxaReYoBBw" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-blue-600 to-teal-800 text-white">5</span>
+              Breathing Techniques for Swimming
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/v2xkiQJoSes" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Athletics/Track Section -->
+    <section id="athletics" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-yellow-400 transition-all">
+        <div class="bg-gradient-to-r from-yellow-500 to-amber-500 text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">🏃 Athletics / Track & Field</h2>
+          <p class="text-yellow-100 mt-2 drop-shadow">Run faster, jump higher, throw farther</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-yellow-400 to-amber-600 text-white">1</span>
+              Sprinting 101 - How to Run Fast
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/DeeSRD9FDpo" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-amber-400 to-yellow-600 text-white">2</span>
+              Long Jump Basics
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/8H5p4gLdgt8" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-yellow-500 to-amber-700 text-white">3</span>
+              High Jump Technique
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/G8ov2uQ89w0" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-amber-500 to-yellow-700 text-white">4</span>
+              Running Form and Technique
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/brFHyOtTwH4" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-yellow-600 to-amber-800 text-white">5</span>
+              Starting Blocks Tutorial
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/-VNpJEg8B4s" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Gymnastics Section -->
+    <section id="gymnastics" class="mb-24">
+      <div class="sport-card bg-white rounded-2xl shadow-lg overflow-hidden border-4 border-transparent hover:border-purple-400 transition-all">
+        <div class="bg-gradient-to-r from-purple-600 to-indigo-500 text-white py-6 px-8">
+          <h2 class="text-3xl md:text-4xl font-bold drop-shadow-md">🤸 Gymnastics</h2>
+          <p class="text-purple-100 mt-2 drop-shadow">Build strength, flexibility, and grace</p>
+        </div>
+        <div class="p-8 grid md:grid-cols-2 gap-8">
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-purple-400 to-indigo-600 text-white">1</span>
+              Gymnastics Basics for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/uXejt6MRyNE" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-indigo-400 to-purple-600 text-white">2</span>
+              How to Do a Cartwheel
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/9peXvXwa_s8" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-purple-500 to-indigo-700 text-white">3</span>
+              Handstand Tutorial for Beginners
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/tQhrk6WMcKw" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-indigo-500 to-purple-700 text-white">4</span>
+              Forward Roll Technique
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/-lbTZ5PaVA8" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-semibold mb-4 flex items-center">
+              <span class="number-badge bg-gradient-to-br from-purple-600 to-indigo-800 text-white">5</span>
+              Flexibility Training for Gymnastics
+            </h3>
+            <div class="video-container video-glow mb-4">
+              <iframe src="https://www.youtube.com/embed/L_xrDAtykMI" allowfullscreen></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <!-- Updated CTA to include all 8 sports -->
+    <section class="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 rounded-2xl p-12 text-center text-white shadow-2xl">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 drop-shadow-lg">Ready to Start Your Journey?</h2>
+      <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto drop-shadow">Pick a sport, watch the tutorials, and start practicing today. Every expert was once a beginner!</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#soccer" class="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-green-50 hover:scale-105 transition-all shadow-lg">⚽ Soccer</a>
+        <a href="#tennis" class="bg-white text-pink-600 px-6 py-3 rounded-lg font-semibold hover:bg-pink-50 hover:scale-105 transition-all shadow-lg">🎾 Tennis</a>
+        <a href="#volleyball" class="bg-white text-cyan-600 px-6 py-3 rounded-lg font-semibold hover:bg-cyan-50 hover:scale-105 transition-all shadow-lg">🏐 Volleyball</a>
+        <a href="#basketball" class="bg-white text-orange-600 px-6 py-3 rounded-lg font-semibold hover:bg-orange-50 hover:scale-105 transition-all shadow-lg">🏀 Basketball</a>
+        <a href="#baseball" class="bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-red-50 hover:scale-105 transition-all shadow-lg">⚾ Baseball</a>
+        <a href="#swimming" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 hover:scale-105 transition-all shadow-lg">🏊 Swimming</a>
+        <a href="#athletics" class="bg-white text-yellow-600 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-50 hover:scale-105 transition-all shadow-lg">🏃 Athletics</a>
+        <a href="#gymnastics" class="bg-white text-purple-600 px-6 py-3 rounded-lg font-semibold hover:bg-purple-50 hover:scale-105 transition-all shadow-lg">🤸 Gymnastics</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- Added credit to Deimer Ruiz Silva -->
+  <footer class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white py-12 mt-20 text-center">
+    <p class="text-gray-300 text-lg mb-2 font-semibold">🏆 Sports Learning Hub</p>
+    <p class="text-gray-400">Master your favorite sports with expert guidance</p>
+    <p class="text-gray-500 mt-4 text-sm">© 2025 Sports Learning Hub. All rights reserved.</p>
+    <p class="text-gray-600 mt-2 text-sm">Created by <span class="text-purple-400 font-semibold">Deimer Ruiz Silva</span></p>
+  </footer>
+
+</body>
+</html>
